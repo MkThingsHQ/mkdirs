@@ -12,13 +12,19 @@ describe("sendViaSequenzy", () => {
   it("posts transactional HTML payload to Sequenzy API", async () => {
     let url = "";
     let init: RequestInit | undefined;
-    globalThis.fetch = (async (input: string | URL | Request, opts?: RequestInit) => {
+    globalThis.fetch = (async (
+      input: string | URL | Request,
+      opts?: RequestInit,
+    ) => {
       url = String(input);
       init = opts;
-      return new Response(JSON.stringify({ success: true, emailSendId: "send_1" }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ success: true, emailSendId: "send_1" }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
     }) as typeof fetch;
 
     const data = await sendViaSequenzy({
@@ -31,7 +37,10 @@ describe("sendViaSequenzy", () => {
 
     assert.equal(url, "https://api.sequenzy.com/api/v1/transactional/send");
     assert.equal(data?.emailSendId, "send_1");
-    assert.equal((init?.headers as Record<string, string> | undefined)?.Authorization, "Bearer seq_live_test");
+    assert.equal(
+      (init?.headers as Record<string, string> | undefined)?.Authorization,
+      "Bearer seq_live_test",
+    );
   });
 
   it("throws on API failure without leaking key", async () => {

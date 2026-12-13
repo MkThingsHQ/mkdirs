@@ -26,7 +26,9 @@ async function sendTransactionalEmail(params: {
   ) {
     const apiKey = process.env.SEQUENZY_API_KEY;
     if (!apiKey) {
-      throw new Error("SEQUENZY_API_KEY is required when EMAIL_PROVIDER=sequenzy");
+      throw new Error(
+        "SEQUENZY_API_KEY is required when EMAIL_PROVIDER=sequenzy",
+      );
     }
     const html = await render(params.react);
     await sendViaSequenzy({
@@ -40,8 +42,8 @@ async function sendTransactionalEmail(params: {
   }
 
   await resend.emails.send({
-    from: params.from!,
-    to: params.to!,
+    from: params.from ?? "",
+    to: params.to ?? "",
     subject: params.subject,
     react: params.react,
   });
